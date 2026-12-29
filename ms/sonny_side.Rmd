@@ -39,7 +39,7 @@ In the United States, businesses have to register with a state. Each state provi
 	* Son is a Korean name. 
 	* Some businesses use the word "son" playfully. For instance, "son" is a homonym of sun, and some people use that to create names like "son of a beach." 
 
-	We address the first issue by cleaning the data using regular expressions, only looking for exact matches of son and sons. We don't address the other two concerns because when we carefully browsed the search results, we found that such cases were not that uncommon.
+	We address the first issue by cleaning the data using regular expressions, only looking for exact matches of son and sons. We retain surnames and wordplay. The words alone cannot tell us whether a business was named for a child.
 
 2. **Limited number of results returned.** Some states return all the relevant search results, but others limit the number of returned results. For example, Alabama only displays the "first" 1,000 businesses. We do not know how many results Alabama omitted. South Carolina displayed only 60 of 27,222 results for "son" and 60 of 173 for "daughter." We found 9 and 59 whole-word matches on those pages, respectively. We extrapolated the first count to 4,083.3 (9/60 times 27,222) and used 59 for the second. The resulting ratio of about 69:1 could be too high if the unseen pages contain more daughter matches or a smaller fraction of son matches.
 
@@ -205,7 +205,7 @@ table(d$Region)
 aggregate(estimate ~ Region, d, FUN = median)
 ```
 
-b) **Political Inclination of the State**: We expect liberal states to have smaller ratios than more conservative states. To do that, we see how ratios compare between states where the Republicans won the presidential vote in 2016 than where the Democrats won.  Counterintuitively, the ratio tends to be higher in Democrat states, with a median of 17 vs. a median of 11 for Republican states  (see Figure 5).
+b) **Political Inclination of the State**: We expect liberal states to have smaller ratios than more conservative states. We group the states by the winner of the 2016 presidential vote. The median recorded ratio is 17 in the 15 states that voted Democratic and 11 in the 21 that voted Republican (Figure 5). Differences in search limits could also affect this comparison. The state vote tells us little about the views of the people who named the businesses.
 
 ```{r, echo=FALSE, fig.cap = "Estimate of son to daughter ratio by 2016 presidential winner"}
 ggplot(d, aes(x=presidentialelection2016, y=estimate)) + 
